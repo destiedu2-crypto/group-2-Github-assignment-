@@ -1,0 +1,26 @@
+
+name: Group 2 CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run CI message
+        run: echo "Group 2 CI Pipeline is running successfully!"
+
+      - name: Create report file
+        run: echo "Our first CI workflow completed successfully." > report.txt
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: group-2-ci-report
+          path: report.txt
