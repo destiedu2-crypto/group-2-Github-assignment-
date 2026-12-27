@@ -24,3 +24,10 @@ jobs:
         with:
           name: group-2-ci-report
           path: report.txt
+      - name: Notify successful CI completion
+        if: success()
+        run: echo "Group 2 CI Pipeline completed successfully."
+
+      - name: Notify CI failure
+        if: failure()
+        run: echo "Group 2 CI Pipeline failed. Review the workflow logs."
